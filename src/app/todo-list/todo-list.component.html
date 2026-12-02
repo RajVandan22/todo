@@ -1,0 +1,22 @@
+<div>
+    <h3>Todo CRUD Using DialogBox</h3>
+    <button mat-raised-button color="primary" class="mb-4" (click)="onOpenPopup()">Add Todo</button>
+</div>
+<div class="card">
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todoArr">
+                <strong>
+                   <input type="checkbox" [checked]="todo.isCompleted" (click)="onChange(todo)" class="mr-1">{{todo.todoItem}}
+                    <span class="badge ml-2" [ngClass]="todo.isCompleted ? 'badge-success' : 'badge-danger'">
+                        {{ todo.isCompleted ? 'Completed' : 'Pending' }}
+                    </span>
+                </strong>
+                <div>
+                    <button mat-mini-fab color="primary" class="mr-2" (click)="onOpenPopup(todo)"><mat-icon>edit</mat-icon></button>
+                    <button mat-mini-fab color="warn" (click)="onTodoDelte(todo.todoItem)"><mat-icon>delete</mat-icon></button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
