@@ -46,6 +46,7 @@ export class TodoListComponent {
     let conform = confirm('Are you sure you want delete todoItem?');
     if(conform){
       let getIndex = this.todoArr.findIndex(todo => todo.todoId === todoId);
+      console.log(getIndex);
       this.todoArr.splice(getIndex,1);
       this._snackBar.snackBarMsg('TodoItem deleted successfully!!');
     }else{

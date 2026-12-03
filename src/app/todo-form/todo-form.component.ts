@@ -22,7 +22,6 @@ export class TodoFormComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     setTimeout(() => {
-    console.log(this.form);
     this.form.form.patchValue({
       todoItem: this.data?.todoItem ?? "",
       isCompleted: this.data.isCompleted ? "yes" : "no"
@@ -41,7 +40,12 @@ export class TodoFormComponent implements OnInit, OnChanges {
     this._matDialogRef.close();
   }
 
-  onAddTodo(){
+  onAddTodo(todoForm : NgForm){
+    console.log(todoForm);
+    if(todoForm.invalid){
+      todoForm.control.markAllAsTouched();
+      return;
+    }
     let todo : Itodo = {
       todoId : this._uuid.getuuid(),
       todoItem : this.form.value.todoItem,
